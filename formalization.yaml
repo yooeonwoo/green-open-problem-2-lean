@@ -4,12 +4,14 @@ version: "v0.4"
 project:
   name: "Ruzsa, Choi, and Erdos Upper Bounds for Sum-Avoiding Subsets (Green's Open Problem 2) in Lean 4"
   description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of three upper-bound theorems on
-    restricted sum-avoiding subsets (Ben Green's Open Problem 2): Ruzsa's (2005) best-known
-    upper bound M(A) < exp(C sqrt(log |A|)) (with explicit C = 7 via layered integer lattice
-    balls, the parallelogram law, and a balanced base-M Freiman embedding into Z), together
-    with Choi's (1971) bound M(A) <= |A|^(2/5 + o(1)) and Erdos's (1965) bound
-    M(A) <= |A|/3 + O(1) deduced cleanly as corollaries. Matches
+    A complete, sorry-free Lean 4 / Mathlib formalization of three existential upper-bound
+    theorems on restricted sum-avoiding subsets (Ben Green's Open Problem 2): Ruzsa's (2005)
+    bound (asserting the existence of some C > 0 with M(A) < exp(C sqrt(log |A|)); our internal
+    proof supplies the explicit witness C = 7 via layered integer lattice balls, the
+    parallelogram law, and a balanced base-M Freiman embedding into Z, though C = 7 is an
+    internal proof witness rather than part of the compared Challenge statement), together with
+    Choi's (1971) existential bound M(A) <= |A|^(2/5 + o(1)) and Erdos's (1965) existential
+    bound M(A) <= |A|/3 + O(1) deduced cleanly as corollaries. Matches
     Green2.green_2_upper_bound_ruzsa, Green2.green_2_upper_bound_choi, and
     Green2.green_2_upper_bound_erdos from google-deepmind/formal-conjectures verbatim.
   authors:
@@ -33,13 +35,14 @@ sources:
     location: "https://doi.org/10.1007/s11139-005-0826-4"
     relationship: "formalizes"
     note: >-
-      The Ramanujan Journal 9(1-2) (2005), 77-82. Proves the best-known upper bound
-      M(A) < exp(C sqrt(log |A|)) for restricted sum-avoiding subsets. This Lean 4
-      formalization directly constructs the layered lattice-ball family
-      L = {(2^j, 2^j x) : 0 <= j <= R, ||x||_2^2 <= R - j} in Z x Z^d, uses the parallelogram
-      law and parity pigeonhole to bound every sum-avoiding subset by R * 2^d + 1, embeds L
-      Freiman-isomorphically into Z via a balanced base-M linear map, and optimizes
-      d = floor(sqrt(log n)) to obtain M(A) < exp(7 sqrt(log n)).
+      The Ramanujan Journal 9(1-2) (2005), 77-82. Proves the upper bound
+      M(A) < exp(C sqrt(log |A|)) for restricted sum-avoiding subsets. The compared Challenge
+      statement Green2.green_2_upper_bound_ruzsa asserts the existence of some constant C > 0
+      (not a fixed numerical constant). Internally, the Lean 4 proof directly constructs the
+      layered lattice-ball family L = {(2^j, 2^j x) : 0 <= j <= R, ||x||_2^2 <= R - j} in
+      Z x Z^d, uses the parallelogram law and parity pigeonhole to bound every sum-avoiding
+      subset by R * 2^d + 1, embeds L Freiman-isomorphically into Z via a balanced base-M
+      linear map, and chooses d = floor(sqrt(log n)) to supply C = 7 as an internal witness.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On a Combinatorial Problem in Number Theory"
@@ -51,9 +54,26 @@ sources:
     relationship: "independently-proves"
     note: >-
       Proceedings of the London Mathematical Society (3) 23(4) (1971), 629-642. Established
-      M(A) <= |A|^(2/5 + o(1)). In this Lean 4 formalization, both Choi's bound (with o = 0)
-      and Erdos's (1965) linear bound M(A) <= |A|/3 + O(1) are deduced directly from Ruzsa's
-      subexponential bound M(A) < exp(7 sqrt(log |A|)).
+      M(A) <= |A|^(2/5 + o(1)). The compared Challenge statement asserts the existence of a
+      vanishing function o(n) -> 0; this Lean 4 formalization deduces the statement directly
+      from Ruzsa's subexponential bound using the internal witness o = 0 rather than
+      formalizing Choi's original proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Extremal problems in number theory"
+    authors:
+      - "Paul Erdős"
+    id: "doi:10.1090/pspum/008/0174539"
+    type: "paper"
+    location: "https://doi.org/10.1090/pspum/008/0174539"
+    relationship: "independently-proves"
+    note: >-
+      Proceedings of Symposia in Pure Mathematics, Vol. VIII (Theory of Numbers), Amer. Math.
+      Soc., Providence, RI, 1965, pp. 181-189. Historical source for the linear upper bound
+      M(A) <= |A|/3 + O(1) as cited in Ben Green's Open Problems list (Problem 2) and Formal
+      Conjectures. The compared Challenge statement asserts the existence of a constant C : R;
+      this Lean 4 formalization deduces it directly from Ruzsa's subexponential bound (with
+      internal witness C = 0) rather than formalizing Erdos's 1965 argument.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "100 Open Problems"
@@ -134,21 +154,24 @@ alignment:
       status: "proved"
       note: >-
         Exact type signature and declaration name of Green2.green_2_upper_bound_ruzsa;
-        proved with explicit C = 7 using only [propext, Classical.choice, Quot.sound].
+        the compared statement asserts existence of some C > 0 (proved internally using the
+        witness C = 7) using only [propext, Classical.choice, Quot.sound].
     - source: "Choi (1971) / FormalConjectures GreensOpenProblems/2.lean"
       lean: "Green2.green_2_upper_bound_choi"
       module: "Solution"
       status: "proved"
       note: >-
         Exact type signature and declaration name of Green2.green_2_upper_bound_choi;
-        deduced from Ruzsa's bound (with o = 0) using only [propext, Classical.choice, Quot.sound].
+        the compared statement asserts existence of o -> 0 (deduced from Ruzsa's bound with
+        internal witness o = 0) using only [propext, Classical.choice, Quot.sound].
     - source: "Erdos (1965) / FormalConjectures GreensOpenProblems/2.lean"
       lean: "Green2.green_2_upper_bound_erdos"
       module: "Solution"
       status: "proved"
       note: >-
         Exact type signature and declaration name of Green2.green_2_upper_bound_erdos;
-        deduced from Choi's bound (with C = 0) using only [propext, Classical.choice, Quot.sound].
+        the compared statement asserts existence of C : R (deduced from Choi's bound with
+        internal witness C = 0) using only [propext, Classical.choice, Quot.sound].
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
