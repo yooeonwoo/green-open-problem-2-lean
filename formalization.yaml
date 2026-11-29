@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ruzsa, Choi, and Erdos Upper Bounds for Sum-Avoiding Subsets (Green's Open Problem 2) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of three upper-bound theorems on
+    restricted sum-avoiding subsets (Ben Green's Open Problem 2): Ruzsa's (2005) best-known
+    upper bound M(A) < exp(C sqrt(log |A|)) (with explicit C = 7 via layered integer lattice
+    balls, the parallelogram law, and a balanced base-M Freiman embedding into Z), together
+    with Choi's (1971) bound M(A) <= |A|^(2/5 + o(1)) and Erdos's (1965) bound
+    M(A) <= |A|/3 + O(1) deduced cleanly as corollaries. Matches
+    Green2.green_2_upper_bound_ruzsa, Green2.green_2_upper_bound_choi, and
+    Green2.green_2_upper_bound_erdos from google-deepmind/formal-conjectures verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11B13"]
+
+sources:
+  - title: "Sum-Avoiding Subsets"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "doi:10.1007/s11139-005-0826-4"
+    type: "paper"
+    location: "https://doi.org/10.1007/s11139-005-0826-4"
+    relationship: "formalizes"
+    note: >-
+      The Ramanujan Journal 9(1-2) (2005), 77-82. Proves the best-known upper bound
+      M(A) < exp(C sqrt(log |A|)) for restricted sum-avoiding subsets. This Lean 4
+      formalization directly constructs the layered lattice-ball family
+      L = {(2^j, 2^j x) : 0 <= j <= R, ||x||_2^2 <= R - j} in Z x Z^d, uses the parallelogram
+      law and parity pigeonhole to bound every sum-avoiding subset by R * 2^d + 1, embeds L
+      Freiman-isomorphically into Z via a balanced base-M linear map, and optimizes
+      d = floor(sqrt(log n)) to obtain M(A) < exp(7 sqrt(log n)).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On a Combinatorial Problem in Number Theory"
+    authors:
+      - "S. L. G. Choi"
+    id: "doi:10.1112/plms/s3-23.4.629"
+    type: "paper"
+    location: "https://doi.org/10.1112/plms/s3-23.4.629"
+    relationship: "independently-proves"
+    note: >-
+      Proceedings of the London Mathematical Society (3) 23(4) (1971), 629-642. Established
+      M(A) <= |A|^(2/5 + o(1)). In this Lean 4 formalization, both Choi's bound (with o = 0)
+      and Erdos's (1965) linear bound M(A) <= |A|/3 + O(1) are deduced directly from Ruzsa's
+      subexponential bound M(A) < exp(7 sqrt(log |A|)).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "100 Open Problems"
+    authors:
+      - "Ben Green"
+    id: "url:https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.2"
+    type: "preprint"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.2"
+    relationship: "motivating-problem"
+    note: >-
+      Problem 2 asks for the largest restricted sum-avoiding subset guaranteed inside an
+      n-element set of integers.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/2.lean"
+    relationship: "builds-on"
+    note: >-
+      Definitions Finset.restrictedSumset and Green2.maxRestrictedSumAvoidingSubsetSize and
+      all three target theorems (green_2_upper_bound_ruzsa, green_2_upper_bound_choi,
+      green_2_upper_bound_erdos) match google-deepmind/formal-conjectures commit
+      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+
+status:
+  scope: >-
+    Proves Green2.green_2_upper_bound_ruzsa, Green2.green_2_upper_bound_choi, and
+    Green2.green_2_upper_bound_erdos unconditionally without sorry, native_decide, or custom
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
+        Ruzsa's layered lattice-ball construction, Freiman embedding, and the Choi/Erdos
+        corollaries from scratch (755 lines); coordination, originality audit, Lean 4.35.0-rc2
+        packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statements, enforced strict
+        originality and standard-axiom constraints, and ran independent kernel and comparator
+        verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    All definitions and all three target declarations match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim. No hypotheses were added,
+    strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Green2"
+  statements:
+    - source: "Ruzsa (2005) / FormalConjectures GreensOpenProblems/2.lean"
+      lean: "Green2.green_2_upper_bound_ruzsa"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green2.green_2_upper_bound_ruzsa;
+        proved with explicit C = 7 using only [propext, Classical.choice, Quot.sound].
+    - source: "Choi (1971) / FormalConjectures GreensOpenProblems/2.lean"
+      lean: "Green2.green_2_upper_bound_choi"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green2.green_2_upper_bound_choi;
+        deduced from Ruzsa's bound (with o = 0) using only [propext, Classical.choice, Quot.sound].
+    - source: "Erdos (1965) / FormalConjectures GreensOpenProblems/2.lean"
+      lean: "Green2.green_2_upper_bound_erdos"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green2.green_2_upper_bound_erdos;
+        deduced from Choi's bound (with C = 0) using only [propext, Classical.choice, Quot.sound].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).

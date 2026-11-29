@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green2.green_2_upper_bound_ruzsa",
+    "Green2.green_2_upper_bound_choi",
+    "Green2.green_2_upper_bound_erdos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
